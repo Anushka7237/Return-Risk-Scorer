@@ -1,0 +1,21 @@
+# Raw dataset files 
+datasets/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Jupyter checkpoint files
+.ipynb_checkpoints/
+
+# Virtual environment folders
+venv/
+env/
+.venv/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# VS Code settings (optional, personal preference)
+.vscode/
