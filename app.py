@@ -5,13 +5,13 @@ import joblib
 import shap
 import matplotlib.pyplot as plt
 
-st.set_page_config(page_title="Return-Risk Scorer", layout="wide")
+st.set_page_config(page_title="Return-Risk Scorer", page_icon="📦", layout="wide")
 
 # ---- Load model and feature columns ----
 model = joblib.load("return_risk_model.pkl")
 feature_columns = joblib.load("feature_columns.pkl")
 
-st.title("Order Return-Risk Scorer")
+st.title(" 📦 Order Return-Risk Scorer")
 st.caption(
     "Predicts the probability an order gets returned/cancelled, "
     "explains *why*, and estimates the cost impact of acting on the score."
@@ -168,8 +168,8 @@ if st.button("Analyze This Order", type="primary", use_container_width=True):
     # ---- Top row: score + recommendation + cost impact ----
     m1, m2, m3 = st.columns(3)
     m1.metric("Risk Score", f"{risk_pct}%")
-    m2.metric("Decision", "Flag" if flagged else "Allow",
-              help=f"Flags if risk ≥ your threshold of {threshold}%")
+    m2.metric("Decision", "🔴 Flag" if flagged else "🟢 Allow",
+          help=f"Flags if risk ≥ your threshold of {threshold}%")
 
     expected_cost_if_allowed = risk_prob * avg_return_cost
     expected_cost_if_blocked = (1 - risk_prob) * avg_order_value
